@@ -80,6 +80,33 @@ REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 ```
 
+5. **Create the Redis Configuration File:**
+
+For persistence, `queuectl` is designed to run Redis with a specific configuration file. This tells Redis where to save its data.
+
+   a. In the root of your project (the `queuectl` folder), create a file named `redis.conf`.
+
+   b. Copy and paste the following content into it:
+
+```ini
+# --- Persistence ---
+# Save the DB to a file named...
+dbfilename dump.rdb
+
+# Save the file in this specific directory.
+# YOU MUST UPDATE THIS PATH
+dir /home/jynt/Coding/FLAM/redis-data
+
+# --- General ---
+port 6379
+logfile "redis.log"
+```
+
+   c. **Critical Step**: You must change the `dir` path to match the absolute path to the `redis-data` folder on your own machine.
+   
+   - Find your path by running `pwd` inside the `redis-data` folder.
+   - Update the line: `dir /your/absolute/path/to/queuectl/redis-data`
+
 ## 🏃 How to Run
 
 The system requires two separate, long-running processes. You will need 3 terminals open.
