@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+
+# Environment Variables
+# This file contains secrets and machine-specific settings.
+.env
+
+# Local Database
+# This folder contains your persistent Redis database file.
+/redis-data
+/redis.log
+
+# Local Config
+# This file contains your machine-specific retry settings.
+.queuectl.config.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# PM2
+*.pm2.log
+pm2.pid
+
+# OS-generated files
+.DS_Store
+Thumbs.db
